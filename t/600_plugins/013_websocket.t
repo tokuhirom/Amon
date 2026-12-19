@@ -61,31 +61,34 @@ use Amon2;
 my $client = sub {
     my ($host, $port) = @_;
     my $cv = AE::cv;
+    my $hs = Protocol::WebSocket::Handshake::Client->new(url => "ws://$host:$port");
+    my $frame = Protocol::WebSocket::Frame->new;
     my $handle; $handle = AnyEvent::Handle->new(
         connect => [$host, $port],
         on_connect => sub {
-            my $hs = Protocol::WebSocket::Handshake::Client->new(url => "ws://$host:$port");
             $handle->push_write($hs->to_string);
         },
     );
 
+    # The handshake response and the server's frame can arrive split or
+    # together in any combination of reads, so parse incrementally instead
+    # of assuming one read per message.
     $handle->on_read( sub {
             my $h = shift;
-            like $h->rbuf, qr/Upgrade/;
+            unless ($hs->is_done) {
+                $hs->parse($h->{rbuf});
+                die $hs->error if $hs->error;
+                return unless $hs->is_done;
+                ok 1, 'handshake done';
+                $h->push_write(Protocol::WebSocket::Frame->new('client-send')->to_bytes);
+            }
 
-            my $frame = Protocol::WebSocket::Frame->new('client-send');
-            $h->push_write($frame->to_bytes);
-
-            delete $h->{rbuf};
-
-            $h->on_read( sub {
-                    my $frame = Protocol::WebSocket::Frame->new($_[0]->rbuf);
-                    is $frame->next,'server-send';
-
-                    $cv->send;
-                    undef $handle;
-                },
-            );
+            $frame->append($h->{rbuf});
+            if (defined(my $message = $frame->next)) {
+                is $message, 'server-send';
+                $cv->send;
+                undef $handle;
+            }
         },
     );
 
