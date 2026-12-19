@@ -54,6 +54,30 @@ test_flavor(sub {
         close $fh;
     }
 
+    subtest 'view config is not shared between monikers' => sub {
+        # A 'Text::Xslate' section in the config used to be modified in place,
+        # so the first view's template path leaked into the other monikers.
+        for my $env (qw(development test)) {
+            my $f = "config/${env}.pl";
+            my $src = slurp($f);
+            $src =~ s/\+\{\n/+{\n    'Text::Xslate' => +{},\n/ or die "Cannot patch $f";
+            open my $fh, '>', $f or die $!;
+            print $fh $src;
+            close $fh;
+        }
+        local @INC = ('lib', @INC);
+        require My::App;
+        require My::App::Web;
+        require My::App::Admin;
+        # Loading the config through the base class first makes every
+        # moniker class share the same config hash.
+        My::App->config;
+        my $web   = My::App::Web::View->make_instance('My::App::Web');
+        my $admin = My::App::Admin::View->make_instance('My::App::Admin');
+        like($web->{path}->[0],   qr{tmpl/web\z},   'web view uses tmpl/web');
+        like($admin->{path}->[0], qr{tmpl/admin\z}, 'admin view uses tmpl/admin');
+    };
+
     subtest 'test web' => sub {
         my $app = Plack::Util::load_psgi("script/my-app-web-server");
         my $mech = Test::WWW::Mechanize::PSGI->new(app => $app);
