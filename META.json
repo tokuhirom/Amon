@@ -4,13 +4,13 @@
       "Tokuhiro Matsuno <tokuhirom@gmail.com>"
    ],
    "dynamic_config" : 0,
-   "generated_by" : "Minilla/v3.1.29, CPAN::Meta::Converter version 2.150010",
+   "generated_by" : "Minilla/v3.3.2",
    "license" : [
       "perl_5"
    ],
    "meta-spec" : {
       "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
-      "version" : 2
+      "version" : "2"
    },
    "name" : "Amon2",
    "no_index" : {
@@ -165,7 +165,7 @@
          "web" : "https://github.com/tokuhirom/Amon"
       }
    },
-   "version" : "6.18",
+   "version" : "6.19",
    "x_contributors" : [
       "Adrian <adrian@investometrica.com>",
       "Fuji, Goro <g.psy.va@gmail.com>",
@@ -189,6 +189,7 @@
       "Yuki Ibe <yibe@yibe.org>",
       "Zak B. Elep <zakame@zakame.net>",
       "clicktx <clicktx@gmail.com>",
+      "dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
       "dragon3 <ryuzo.yamamoto@gmail.com>",
       "hatyuki <hatyuki29@gmail.com>",
       "hiratara <hiratara@cpan.org>",

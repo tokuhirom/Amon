@@ -2,6 +2,8 @@ Revision history for Perl module Amon2
 
 {{$NEXT}}
 
+6.19 2026-12-19T17:17:42Z
+
     - Use three-argument open in Amon2::Setup::VC::Git, which made
       xt/02_perlcritic.t fail
     - List the modules the tests need via Test::Requires as develop
