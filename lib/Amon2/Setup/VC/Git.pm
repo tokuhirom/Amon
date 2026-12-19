@@ -37,7 +37,7 @@ sub _is_git_available {
         } else { # child
             my ($logfh, $logfile) = tempfile(UNLINK => 1);
             open STDOUT, '>', $logfile or die "$!";
-            open STDERR, '>&STDOUT' or die "$!";
+            open STDERR, '>&', \*STDOUT or die "$!";
             no warnings;
             exec('git', '--version');
             exit(9);
