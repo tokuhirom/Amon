@@ -14,7 +14,9 @@ sub make_instance {
     my ($class, $context) = @_;
     Carp::croak("Usage: <% $module %>::Web::View->make_instance(\$context_class)") if @_!=2;
 
-    my $view_conf = $context->config->{'Text::Xslate'} || +{};
+    # Copy the config so that per-class settings such as 'path' do not leak
+    # into other classes that share the same config hash (e.g. Web and Admin).
+    my $view_conf = +{ %{ $context->config->{'Text::Xslate'} || +{} } };
     unless (exists $view_conf->{path}) {
         my $tmpl_path = File::Spec->catdir($context->base_dir(), '<% $tmpl_path // "tmpl" %>');
         if ( -d $tmpl_path ) {
