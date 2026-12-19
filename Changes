@@ -2,6 +2,8 @@ Revision history for Perl module Amon2
 
 {{$NEXT}}
 
+    - Use three-argument open in Amon2::Setup::VC::Git, which made
+      xt/02_perlcritic.t fail
     - List the modules the tests need via Test::Requires as develop
       requirements, so `cpanm --installdeps --with-develop .` installs
       everything `minil release` needs
