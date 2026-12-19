@@ -1,7 +1,7 @@
 use strict;
 use warnings;
 use Test::More;
-use Test::Requires 'Test::WWW::Mechanize::PSGI', 'HTTP::Session', 'HTML::StickyQuery';
+use Test::Requires 'Test::WWW::Mechanize::PSGI';
 use Plack::Middleware::Lint;
 
 {
