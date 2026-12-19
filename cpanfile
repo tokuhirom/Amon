@@ -69,3 +69,44 @@ on test => sub {
     suggests 'Amon2::DBI';
     suggests 'Crypt::Rijndael';
 };
+
+# Modules the tests load through Test::Requires. Test::Requires dies
+# instead of skipping under RELEASE_TESTING, so `minil release` needs all
+# of them: install with `cpanm --installdeps --with-develop .`
+on develop => sub {
+    requires 'AnyEvent';
+    requires 'Amon2::DBI';
+    requires 'App::Prove';
+    requires 'Crypt::Rijndael';
+    requires 'DBD::SQLite', '1.33';
+    requires 'DBI';
+    requires 'File::pushd';
+    requires 'File::Temp';
+    requires 'File::Which';
+    requires 'Furl';
+    requires 'HTML::FillInForm::Lite';
+    requires 'JSON';
+    requires 'LWP::UserAgent';
+    requires 'Module::Find', '0.10';
+    requires 'Module::Functions';
+    requires 'Mouse', '0.95';
+    requires 'Plack::Middleware::ReverseProxy';
+    requires 'Plack::Middleware::Session';
+    requires 'Plack::Session', '0.14';
+    requires 'Plack::Session::Store::File';
+    requires 'Protocol::WebSocket', '0.00906';
+    requires 'Protocol::WebSocket::Handshake::Client';
+    requires 'Router::Boom', '0.03';
+    requires 'Router::Simple';
+    requires 'Router::Simple::Sinatraish';
+    requires 'Starlet';
+    requires 'Teng', '0.18';
+    requires 'Test::TCP';
+    requires 'Test::WWW::Mechanize::PSGI';
+    requires 'Text::MicroTemplate';
+    requires 'Text::MicroTemplate::Extended';
+    requires 'Text::MicroTemplate::File';
+    requires 'Tiffany';
+    requires 'Twiggy';
+    requires 'Twiggy::Server';
+};

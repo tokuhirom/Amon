@@ -2,6 +2,9 @@ Revision history for Perl module Amon2
 
 {{$NEXT}}
 
+    - List the modules the tests need via Test::Requires as develop
+      requirements, so `cpanm --installdeps --with-develop .` installs
+      everything `minil release` needs
     - Drop unused suggested dependencies HTML::StickyQuery, HTTP::Session,
       HTTP::Session::Store::OnMemory and Amon2::Plugin::Web::HTTPSession
     - Require Perl 5.24 or later (the Perl toolchain minimum).
