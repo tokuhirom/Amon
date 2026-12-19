@@ -31,9 +31,6 @@ requires 'MIME::Base64';
 recommends 'Teng', 0.18;
 recommends 'Crypt::SysRandom::XS';
 
-# HTTPSession
-suggests 'HTTP::Session';
-
 # Websocket support
 suggests 'AnyEvent::Handle';
 suggests 'Protocol::WebSocket', '0.00906';
@@ -49,7 +46,6 @@ on test => sub {
     suggests 'AnyEvent::Socket';
     suggests 'App::Prove';
     suggests 'HTTP::Request::Common';
-    suggests 'HTTP::Session::Store::OnMemory';
     suggests 'Plack::Builder';
     suggests 'Plack::Middleware::Lint';
     suggests 'Plack::Middleware::Session';
@@ -66,9 +62,7 @@ on test => sub {
     suggests 'Text::MicroTemplate::Extended';
     suggests 'Module::Find';
     suggests 'Amon2::Plugin::LogDispatch';
-    suggests 'HTML::StickyQuery';
     suggests 'Test::WWW::Mechanize::PSGI';
-    suggests 'Amon2::Plugin::Web::HTTPSession';
     suggests 'Plack::Middleware::ReverseProxy';
     suggests 'Starlet';
     suggests 'Router::Simple::Sinatraish';

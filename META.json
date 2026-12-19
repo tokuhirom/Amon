@@ -77,7 +77,6 @@
          },
          "suggests" : {
             "AnyEvent::Handle" : "0",
-            "HTTP::Session" : "0",
             "Protocol::WebSocket" : "0.00906",
             "Protocol::WebSocket::Frame" : "0",
             "Protocol::WebSocket::Handshake::Server" : "0"
@@ -91,7 +90,6 @@
          "suggests" : {
             "Amon2::DBI" : "0",
             "Amon2::Plugin::LogDispatch" : "0",
-            "Amon2::Plugin::Web::HTTPSession" : "0",
             "AnyEvent" : "0",
             "AnyEvent::Socket" : "0",
             "App::Prove" : "0",
@@ -101,9 +99,7 @@
             "File::Which" : "0",
             "File::pushd" : "0",
             "Furl" : "0",
-            "HTML::StickyQuery" : "0",
             "HTTP::Request::Common" : "0",
-            "HTTP::Session::Store::OnMemory" : "0",
             "Module::Find" : "0",
             "Module::Functions" : "0",
             "Plack::Builder" : "0",
