@@ -70,7 +70,7 @@ test_flavor(sub {
             is($res->code, 401);
         }
         {
-            $mech->credentials('admin', 'admin');
+            $mech->credentials('localhost:80', 'restricted area', 'admin', 'admin');
             my $res = $mech->get('http://localhost/');
             is($res->code, 200);
         };

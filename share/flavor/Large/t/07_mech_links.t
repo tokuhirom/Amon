@@ -32,7 +32,7 @@ for my $psgi (glob('script/*-server')) {
         my $app = Plack::Util::load_psgi($psgi);
 
         my $mech = Test::WWW::Mechanize::PSGI->new( app => $app );
-        $mech->credentials( 'admin', 'admin' );
+        $mech->credentials( 'localhost:80', 'restricted area', 'admin', 'admin' );
         $mech->get_ok('/');
 
         my @links = _extract_links($mech);
