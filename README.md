@@ -1,4 +1,4 @@
-[![Build Status](https://travis-ci.org/tokuhirom/Amon.svg?branch=master)](https://travis-ci.org/tokuhirom/Amon)
+[![Actions Status](https://github.com/tokuhirom/Amon/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/tokuhirom/Amon/actions?workflow=ci)
 # NAME
 
 Amon2 - lightweight web application framework
