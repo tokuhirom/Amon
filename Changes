@@ -2,6 +2,7 @@ Revision history for Perl module Amon2
 
 {{$NEXT}}
 
+    - Add a security policy (SECURITY.md) (fixes #141)
     - Generated View class no longer modifies the shared Text::Xslate config,
       so Web and Admin views in a Large flavor app keep their own template
       paths (#144, fixes #47)
