@@ -10,8 +10,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        perl: [ 'latest', '5.30', '5.28', '5.14' ]
+        perl: [ '5.44', '5.42', '5.24' ]
     name: Perl ${{ matrix.perl }}
 
     # Steps represent a sequence of tasks that will be executed as part of the job

@@ -1,4 +1,4 @@
-requires 'perl', '5.014000';
+requires 'perl', '5.024';
 
 requires 'Encode';
 requires 'Exporter';

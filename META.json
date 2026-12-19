@@ -73,7 +73,7 @@
             "URI::QueryParam" : "0",
             "mro" : "0",
             "parent" : "0.223",
-            "perl" : "5.014000"
+            "perl" : "5.024"
          },
          "suggests" : {
             "AnyEvent::Handle" : "0",

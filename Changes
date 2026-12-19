@@ -2,6 +2,8 @@ Revision history for Perl module Amon2
 
 {{$NEXT}}
 
+    - Require Perl 5.24 or later (the Perl toolchain minimum).
+    - CI: test on Perl 5.44, 5.42 and 5.24.
     - Add a security policy (SECURITY.md) (fixes #141)
     - Generated View class no longer modifies the shared Text::Xslate config,
       so Web and Admin views in a Large flavor app keep their own template
